@@ -1,271 +1,220 @@
-# Apple TV Prototype - Backend API
+# Apple TV Prototype
 
-A production-ready backend API for the Apple TV Prototype project. This backend provides RESTful endpoints for movie data, user authentication, and personalized recommendations using multiple machine learning models.
+A full-stack streaming platform prototype inspired by Apple TV+. Browse movies, get personalized ML-powered recommendations, and manage your watchlist — all wrapped in a sleek, responsive UI.
+
+---
 
 ## 🎯 Project Overview
 
-This backend powers the Apple TV Prototype application, providing:
-- **Movie Data**: Access to 1,682 movies from the MovieLens 100K dataset
-- **Recommendations**: 4 ML models (EASE, ItemKNN, NeuralMF, DeepFM) for personalized movie recommendations
-- **User Management**: JWT-based authentication and user profiles
-- **Trending Content**: Real-time trending movies
+This application combines a modern React frontend with a Flask backend and a dedicated ML recommendation engine. Users can browse 1,682 movies from the MovieLens 100K dataset, search by title or genre, sign up and log in, and receive personalized recommendations powered by 4 machine learning models.
+
+---
+
+## 🖥️ My Contributions (Frontend)
+
+I built the entire frontend application from scratch, including:
+
+- **Movie Browsing UI** — Responsive grid layout for discovering and browsing the full movie catalog with pagination
+- **Search Functionality** — Real-time search interface for filtering movies by title and genre
+- **Recommendation Display** — Dynamic UI components that present ML-generated personalized recommendations to users
+- **User Authentication Screens** — Login and signup pages with form validation, integrated with JWT-based backend auth
+- **Overall Layout & Styling** — Complete visual design system using Tailwind CSS, responsive across desktop and mobile
+- **API Integration** — Connected all frontend views to the Flask backend and ML API endpoints, handling loading states and error handling
+- **State Management** — Managed application state for user sessions, movie data, and recommendation results
+
+### Frontend Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| **React** + **Vite** | Fast development with hot module replacement |
+| **Tailwind CSS** | Utility-first responsive styling |
+| **React Router** | Client-side routing and navigation |
+| **Vite** | Build tooling and dev server (Port 5173) |
+
+---
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────┐
+│   React Frontend    │  (Vite - Port 5173)
+│   Movie Browse/Search│
+│   Auth Screens      │
+│   Recommendation UI │
+└──────────┬──────────┘
+           │ HTTP/REST
+           ▼
+┌─────────────────────┐
+│   Backend API       │  (Flask - Port 5555)
+│   Movies / Auth     │
+│   Trending          │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│   ML API            │  (Flask - Port 8000)
+│   EASE / ItemKNN    │
+│   NeuralMF / DeepFM │
+└─────────────────────┘
+```
+
+---
+
+## ✨ Features
+
+### 🎬 Movie Browsing & Search
+- Browse all movies with paginated grid layout
+- Search movies by title or genre
+- View detailed movie information
+- Trending movies section
+
+### 🤖 ML-Powered Recommendations
+- 4 recommendation algorithms: EASE, ItemKNN, NeuralMF, and DeepFM
+- Personalized suggestions based on user interaction history
+- Real-time recommendation generation
+
+### 🔐 User Authentication
+- JWT-based login and registration
+- Secure password hashing
+- Protected routes for personalized features
+
+---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.9+ (Python 3.11 recommended)
-- MongoDB Atlas account (for production) or SQLite (for local development)
-- pip and virtualenv
+- Node.js 18+
+- Python 3.9+ (3.11 recommended)
 
 ### Installation
 
-1. **Clone the repository**
+**1. Clone the repository**
 ```bash
-git clone https://github.com/DavidOmokagbor1/apple-tv-prototype-backend.git
-cd apple-tv-prototype-backend
+git clone https://github.com/OasisView/apple-tv-prototype.git
+cd apple-tv-prototype
 ```
 
-2. **Set up Backend**
+**2. Frontend Setup**
+```bash
+cd frontend
+npm install
+```
+
+**3. Backend Setup**
 ```bash
 cd backend
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate
 pip install -r requirements.txt
-```
-
-3. **Set up ML API**
-```bash
-cd ../api
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-4. **Configure Environment Variables**
-```bash
-cd ../backend
 cp ../.env.example .env
-# Edit .env with your configuration
 ```
 
-5. **Initialize Database** (Optional - pre-built DB included)
-```bash
-cd backend
-python initialize_ml100k_db.py
-```
-
-6. **Train ML Models** (Optional - pre-trained models included)
+**4. ML API Setup**
 ```bash
 cd api
-python fit_offline.py --model EASE --save_dir recommend/ckpt
-python fit_offline.py --model ItemKNN --save_dir recommend/ckpt
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ### Running Locally
 
-**Terminal 1 - Backend API:**
+Open three terminals:
+
+**Terminal 1 — Frontend:**
 ```bash
-cd backend
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-python run.py
-# Backend runs on http://localhost:5555
+cd frontend && npm run dev
+# Runs on http://localhost:5173
 ```
 
-**Terminal 2 - ML API:**
+**Terminal 2 — Backend API:**
 ```bash
-cd api
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-python api.py
-# ML API runs on http://localhost:8000
+cd backend && source venv/bin/activate && python run.py
+# Runs on http://localhost:5555
 ```
 
-## 📚 Documentation
-
-- **[API Reference](docs/API_REFERENCE.md)** - Complete API endpoint documentation with examples
-- **[Frontend Integration Guide](docs/FRONTEND_INTEGRATION.md)** - Step-by-step guide for frontend developers
-- **[Setup Guide](docs/SETUP.md)** - Detailed setup and deployment instructions
-
-## 🏗 Architecture
-
-```
-┌─────────────────┐
-│  Apple TV App  │  (Frontend)
-│   (Frontend)    │
-└────────┬────────┘
-         │ HTTP/REST
-         ▼
-┌─────────────────┐
-│  Backend API    │  (Flask - Port 5555)
-│  - Movies       │
-│  - Auth         │
-│  - Trending     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│   ML API        │  (Flask - Port 8000)
-│  - EASE         │
-│  - ItemKNN      │
-│  - NeuralMF      │
-│  - DeepFM       │
-└─────────────────┘
+**Terminal 3 — ML API:**
+```bash
+cd api && source venv/bin/activate && python api.py
+# Runs on http://localhost:8000
 ```
 
-### Component Responsibilities
+---
 
-- **Backend API (Flask)**: Business logic, authentication, database operations, API orchestration
-- **ML API (Flask)**: Model loading, recommendation generation, model inference
-- **Database (MongoDB/SQLite)**: User data, movie data, interaction history
+## 🛠️ Full Tech Stack
 
-## 🔑 API Base URLs
+### Frontend (Manuel Roman)
+| Technology | Purpose |
+| --- | --- |
+| React + Vite | UI framework and build tooling |
+| Tailwind CSS | Responsive styling |
+| React Router | Client-side navigation |
 
-### Local Development
-- **Backend API**: `http://localhost:5555`
-- **ML API**: `http://localhost:8000`
+### Backend (David Omokagbor)
+| Technology | Purpose |
+| --- | --- |
+| Flask | Python web framework |
+| Flask-SQLAlchemy | Database ORM |
+| PyJWT + Flask-Bcrypt | Auth and password hashing |
+| Gunicorn | Production server |
 
-### Production
-- **Backend API**: Set via deployment platform environment variables
-- **ML API**: Set via deployment platform environment variables
+### Machine Learning (David Omokagbor)
+| Technology | Purpose |
+| --- | --- |
+| PyTorch | Deep learning (NeuralMF, DeepFM) |
+| NumPy / Pandas | Data processing |
+| Scikit-learn | ML utilities |
 
-## ✨ Features
+### Database
+| Technology | Purpose |
+| --- | --- |
+| MongoDB Atlas | Production database |
+| SQLite | Local development |
 
-### 🎬 Movie Management
-- Get all movies with pagination
-- Search movies by title or genre
-- Get movie details with enhanced information
-- Trending movies endpoint
-
-### 🤖 Machine Learning Recommendations
-- **4 Recommendation Algorithms**:
-  - **EASE** (Embarrassingly Shallow Autoencoders) - Fast, efficient collaborative filtering
-  - **ItemKNN** - Item-based collaborative filtering
-  - **NeuralMF** - Neural Matrix Factorization with PyTorch
-  - **DeepFM** - Deep Factorization Machine for complex feature interactions
-- Real-time recommendation generation
-- Model evaluation metrics (Precision@K, Recall@K, NDCG@K)
-
-### 🔐 User Authentication & Management
-- JWT-based authentication with secure token management
-- User registration and login with password hashing (Flask-Bcrypt)
-- Protected API routes with role-based access
-- User profile management
-
-### 📊 User Interaction Tracking
-- Track user movie views, ratings, and interactions
-- Batch interaction logging for performance
-- Personalized recommendations based on user history
-
-## 📊 Dataset
-
-This project uses the **MovieLens 100K** dataset:
-- **943 users**
-- **1,682 movies**
-- **100,000 ratings**
-- Pre-loaded in the database for immediate use
-
-## 🔧 Environment Variables
-
-See `.env.example` for all required environment variables.
-
-**Required:**
-- `SECRET_KEY` - Flask secret key for JWT tokens (generate with: `python -c "import secrets; print(secrets.token_hex(32))"`)
-- `MONGODB_URI` - MongoDB connection string (optional for local SQLite)
-
-**Optional:**
-- `TMDB_API_KEY` - For enhanced movie details
-- `ML_API_URL` - ML API service URL (defaults to localhost:8000)
-- `FLASK_ENV` - Environment (development/production)
-
-## 📝 API Endpoints
-
-### Movies
-- `GET /api/movies` - Get all movies (paginated)
-- `GET /api/movies/search?q=query` - Search movies
-- `GET /api/movies/<id>` - Get movie by ID
-- `GET /api/movies/<id>/details` - Get enhanced movie details
-- `GET /api/trending` - Get trending movies
-
-### Recommendations
-- `POST /recommend` - Get movie recommendations
-
-### Authentication
-- `POST /api/auth/register` - Register user
-- `POST /api/auth/login` - Login user
-- `GET /api/auth/user` - Get current user (protected)
-
-See [docs/API_REFERENCE.md](docs/API_REFERENCE.md) for complete documentation with examples.
-
-## 🚢 Deployment
-
-### Backend Deployment
-- **Platform**: Render, Heroku, AWS, etc.
-- **Build Command**: `pip install -r requirements.txt`
-- **Start Command**: `gunicorn run:app --bind 0.0.0.0:$PORT`
-
-### ML API Deployment
-- **Platform**: Render, Heroku, AWS, etc.
-- **Build Command**: `pip install -r requirements.txt`
-- **Start Command**: `gunicorn api:app --bind 0.0.0.0:$PORT`
-
-See [docs/SETUP.md](docs/SETUP.md) for detailed deployment instructions.
-
-## 🤝 For Frontend Developers
-
-If you're building the Apple TV frontend, check out:
-- **[Frontend Integration Guide](docs/FRONTEND_INTEGRATION.md)** - Step-by-step integration guide with code examples
-- **[API Reference](docs/API_REFERENCE.md)** - Complete API documentation with request/response examples
-
-## 🛠 Tech Stack
-
-### Backend
-- **Flask 2.3.3** - Python web framework
-- **Flask-SQLAlchemy** - ORM for database operations
-- **Flask-Bcrypt** - Password hashing
-- **Flask-CORS** - Cross-origin resource sharing
-- **PyJWT** - JSON Web Token authentication
-- **Gunicorn** - Production WSGI server
-
-### Machine Learning
-- **PyTorch** - Deep learning framework for NeuralMF and DeepFM
-- **NumPy** - Numerical computing
-- **Scikit-learn** - Machine learning utilities
-- **Pandas** - Data manipulation
-
-### Database & Storage
-- **MongoDB Atlas** - Cloud NoSQL database (production)
-- **SQLite** - Local development database
+---
 
 ## 📁 Project Structure
 
 ```
-apple-tv-prototype-backend/
-├── backend/          # Main Flask backend application
-│   ├── app/          # Application modules
-│   ├── run.py        # Application entry point
+apple-tv-prototype/
+├── frontend/             # React application (Manuel)
+│   ├── src/
+│   │   ├── components/   # Reusable UI components
+│   │   ├── pages/        # Page views (Home, Login, Search, etc.)
+│   │   └── store/        # State management
+│   ├── public/
+│   └── index.html
+├── backend/              # Flask API (David)
+│   ├── app/              # Application modules
+│   ├── run.py            # Entry point
 │   └── requirements.txt
-├── api/              # ML API service
-│   ├── recommend/    # Recommendation models
-│   ├── api.py        # API server
+├── api/                  # ML Recommendation API (David)
+│   ├── recommend/        # ML models and checkpoints
+│   ├── api.py            # API server
 │   └── requirements.txt
-└── docs/             # Documentation
+└── docs/                 # Documentation
     ├── API_REFERENCE.md
     ├── FRONTEND_INTEGRATION.md
     └── SETUP.md
 ```
 
-## 🔗 Related Repositories
+---
 
-- **Frontend**: [apple-tv-prototype-frontend](https://github.com/DavidOmokagbor1/apple-tv-prototype-frontend) - Apple TV application frontend
+## 📊 Dataset
+
+This project uses the **MovieLens 100K** dataset: 943 users, 1,682 movies, and 100,000 ratings — pre-loaded in the database for immediate use.
+
+---
+
+## 👥 Team
+
+| Role | Name | GitHub |
+| --- | --- | --- |
+| **Frontend** | Manuel Roman | [@OasisView](https://github.com/OasisView) |
+| **Backend & ML** | David Omokagbor | [@DavidOmokagbor1](https://github.com/DavidOmokagbor1) |
+
+---
 
 ## 📄 License
 
 This project is open source and available under the MIT License.
-
-## 👤 Author
-
-**David Omokagbor**
-- GitHub: [@DavidOmokagbor1](https://github.com/DavidOmokagbor1)
-
----
-
-**Note**: This is a backend-only repository. The frontend code is maintained separately in the [apple-tv-prototype-frontend](https://github.com/DavidOmokagbor1/apple-tv-prototype-frontend) repository.
